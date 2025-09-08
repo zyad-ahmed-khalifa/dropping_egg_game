@@ -4,9 +4,12 @@ let brokenEggs = $(".broken-eggs img"),
     score = 0,
     scoreSpan = $("nav span.score").text(score),
     scoreBasket = $(".basket h2").text(score)
-    highest = 0;
-    
-    
+    highest = 0,
+    chickens = $(".hens.chick .container .hen"),
+    brokenEggsImgs = $(".hens.broken-eggs .container");
+
+
+
 if (localStorage.getItem("highestScore") == null) {
         localStorage.setItem("highestScore", highest)
 } else {
@@ -29,12 +32,17 @@ $(window).mousemove(function (e) {
 
 let level = 30;
 function start() {
-    moveEgg($(".egg").eq(0), Math.round((Math.random()* level++)+1))
-    moveEgg($(".egg").eq(1), Math.round((Math.random()* level++)+1))
-    moveEgg($(".egg").eq(2), Math.round((Math.random()* level++)+1))
-    calcScore($(".egg").eq(0))
-    calcScore($(".egg").eq(1))
-    calcScore($(".egg").eq(2))
+    for (let i = 0; i < chickens.length; i++){
+        moveEgg($(".egg").eq(i), Math.round((Math.random()* level++)+1))
+        calcScore($(".egg").eq(i))
+    }
+
+    // moveEgg($(".egg").eq(0), Math.round((Math.random()* level++)+1))
+    // moveEgg($(".egg").eq(1), Math.round((Math.random()* level++)+1))
+    // moveEgg($(".egg").eq(2), Math.round((Math.random()* level++)+1))
+    // calcScore($(".egg").eq(0))
+    // calcScore($(".egg").eq(1))
+    // calcScore($(".egg").eq(2))
 
     let startGame = requestAnimationFrame(start)
 
@@ -48,7 +56,7 @@ function start() {
     }
 }
 
-let x = 1, y = 1, red = 0, green = 255;
+let x = 1, y = 1, red = 0, green = 255, levelNum=1;
 function moveEgg(egg, distance) {
     let eggTop = $(egg).offset().top,
         brokenEggIndex = $(".egg").index(egg);
@@ -65,6 +73,29 @@ function moveEgg(egg, distance) {
         }
         if (red >= 255 && green <= 0) {
             $("p.level").text("max level")
+            if (x % 3000 == 0) {
+                let content = $(".hens.chick .container").html()
+                $(".hens.chick .container").html(content + `
+                <div class="hen">
+                    <img src="./imgs/hen.png" alt="" class="img-fluid">
+                    <i class="fa-solid fa-egg egg"></i>
+                </div>
+            `)
+                $(".egg").offset({ top: 100 })
+                $("p.level").text(`level up, level ${levelNum++}`)
+                level = 10
+                x = 1
+                y = 1
+                red = 0
+                green = 255
+                chickens = $(".hens.chick .container .hen");
+                let eggsContent = brokenEggsImgs.html()
+                brokenEggsImgs.html(eggsContent + `
+                <div class="hen">
+                    <img src="./imgs/brokken_egg.png" alt="" class="img-fluid" style="width: 65px; display:none;">
+                </div>
+            `)
+            }
         }
         lifeScore += 1
         life = $("nav span.life").text(lifeScore)
@@ -74,6 +105,7 @@ function moveEgg(egg, distance) {
 
 
     if (eggTop > $(".basket").offset().top + $(".basket").outerHeight(true)) {
+        brokenEggs = $(".broken-eggs img")
         $(egg).offset({ top: 100 })
         brokenEggs.eq(brokenEggIndex).css('display', "block").delay(400).fadeOut();
         --lifeScore;
@@ -89,6 +121,7 @@ function restGame() {
     scoreSpan = $("nav span.score").text(score)
     scoreBasket = $(".basket h2").text(score)
     $(".egg").offset({ top: 100 })
+    $("p.level").text("level up")
     level = 10
     x = 1
     y = 1
