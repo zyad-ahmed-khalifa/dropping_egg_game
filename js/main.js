@@ -73,7 +73,7 @@ function moveEgg(egg, distance) {
         }
         if (red >= 255 && green <= 0) {
             $("p.level").text("max level")
-            if (x % 3000 == 0) {
+            if (x == 20000) {
                 let content = $(".hens.chick .container").html()
                 $(".hens.chick .container").html(content + `
                 <div class="hen">
@@ -95,6 +95,7 @@ function moveEgg(egg, distance) {
                     <img src="./imgs/brokken_egg.png" alt="" class="img-fluid" style="width: 65px; display:none;">
                 </div>
             `)
+            x=0
             }
         }
         lifeScore += 1
