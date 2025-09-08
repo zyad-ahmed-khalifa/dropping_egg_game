@@ -1,0 +1,100 @@
+body {
+  background: #ffd89b;
+  background: -webkit-linear-gradient(to right, #19547b, #ffd89b);
+  background: linear-gradient(to bottom, #19547b, #ffd89b);
+  height: 100vh;
+  overflow: hidden;
+}
+
+nav {
+  background-color: #4f0f84;
+}
+
+.hens {
+  position: relative;
+}
+.hens .container {
+  display: flex;
+  justify-content: space-around;
+}
+.hens .container .hen {
+  position: relative;
+}
+.hens .container .hen img {
+  width: 150px;
+  position: relative;
+  z-index: 2;
+}
+.hens .container .hen .egg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  color: white;
+  z-index: 1;
+}
+.hens hr {
+  border-width: 15px;
+  border-color: #343333;
+  margin: 0;
+  position: absolute;
+  bottom: 0px;
+  left: 0;
+  opacity: 1;
+  width: 100%;
+  z-index: -1;
+}
+
+.basket {
+  position: absolute;
+  bottom: 60px;
+  left: 0;
+  width: 200px;
+}
+.basket h2 {
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: bold;
+  font-size: 3rem;
+  color: white;
+}
+
+.start-game {
+  position: absolute;
+  z-index: 10;
+  width: 100%;
+  background-color: green;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.broken-eggs {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+.broken-eggs .hen {
+  width: 65px;
+}
+
+p.level {
+  width: fit-content;
+  position: absolute;
+  top: 15%;
+  left: -200px;
+  z-index: 111;
+  transition: 0.3s;
+  color: white;
+}
+
+p.level.show {
+  left: -5px;
+}
+
+/*# sourceMappingURL=main.css.map */

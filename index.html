@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="./css/all.min.css">
+        <link rel="stylesheet" href="./css/bootstrap.min.css">
+        <link rel="stylesheet" href="./css/main.css">
+        <title>dropping egg game</title>
+    </head>
+    <body>
+        <nav>
+            <p class="text-center mb-0 text-light py-2 fs-5">
+                score: <span class="me-2 score">0</span>|
+                <span class="text-danger">life:</span> <span class="me-2 life">0</span>|
+                highest score: <span class="me-2 highest">0</span>|
+                use mouse to control
+            </p>
+        </nav>
+
+        <div class="hens pt-3">
+            <div class="container">
+                <div class="hen">
+                    <img src="./imgs/hen.png" alt="" class="img-fluid">
+                    <i class="fa-solid fa-egg egg"></i>
+                </div>
+                <div class="hen">
+                    <img src="./imgs/hen.png" alt="" class="img-fluid">
+                    <i class="fa-solid fa-egg egg"></i>
+                </div>
+                <div class="hen">
+                    <img src="./imgs/hen.png" alt="" class="img-fluid">
+                    <i class="fa-solid fa-egg egg"></i>
+                </div>
+            </div>
+            <hr>
+        </div>
+
+        <div class="basket">
+            <img src="./imgs/basket.png" alt="" class="img-fluid">
+            <h2>0</h2>
+        </div>
+
+        <div class="start-game py-3 text-center text-light fs-4 fw-bold">
+            start game
+        </div>
+        <div class="hens pt-3 broken-eggs">
+            <div class="container">
+                <div class="hen">
+                    <img src="./imgs/brokken_egg.png" alt="" class="img-fluid" style="width: 65px; display:none;">
+                </div>
+                <div class="hen">
+                    <img src="./imgs/brokken_egg.png" alt="" class="img-fluid" style="width: 65px; display:none;">
+                </div>
+                <div class="hen">
+                    <img src="./imgs/brokken_egg.png" alt="" class="img-fluid" style="width: 65px; display:none;">
+                </div>
+            </div>
+        </div>
+        <p class="level fw-bold fs-4 px-5 py-3">level up!</p>
+        <script src="./js/all.min.js"></script>
+        <script src="./js/bootstrap.bundle.min.js"></script>
+        <script src="./js/jQuery.js"></script>
+        <script src="./js/main.js"></script>
+    </body>
